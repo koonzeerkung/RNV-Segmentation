@@ -137,6 +137,7 @@ Augmentation is applied only to the training split.
 - `augment="yes"` repeats each training patch `aug_multiplier` times and applies randomized Albumentations transforms to repeated samples.
 - `augment_index=0` is the original patch.
 - `augment_index>0` uses the training augmentation pipeline.
+- Training patches whose ground-truth mask contains no foreground pixels are removed before the augmentation multiplier is applied. Validation and test patches are not filtered.
 
 The training augmentation pipeline uses only the requested techniques:
 
